@@ -1,33 +1,118 @@
+=== `kelime-oyunu/README.md` ===
 # kelime-oyunu
 
-A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://github.com/libgdx/gdx-liftoff).
+A small libGDX word game project generated with gdx-liftoff. Core game logic lives in the `core` module and the primary desktop launcher uses LWJGL3 in the `lwjgl3` module.
 
-This project was generated with a template including simple application launchers and an empty `ApplicationListener` implementation.
+## Project layout
+- `core` — shared game logic and assets
+- `lwjgl3` — desktop launcher (LWJGL3)
 
-## Platforms
+## Prerequisites
+- Java 11+ (or the version declared in the Gradle toolchain)
+- Gradle wrapper included; use `./gradlew` on Linux
 
-- `core`: Main module with the application logic shared by all platforms.
-- `lwjgl3`: Primary desktop platform using LWJGL3; was called 'desktop' in older docs.
+## Common tasks
+- Build all modules: `./gradlew build`
+- Run desktop app: `./gradlew :lwjgl3:run`
+- Create LWJGL3 runnable jar: `./gradlew :lwjgl3:jar` (jar in `lwjgl3/build/libs`)
+- Clean build folders: `./gradlew clean`
+- Run tests: `./gradlew test`
 
-## Gradle
+Useful flags:
+- `--offline` to use cached dependencies
+- `--refresh-dependencies` to refresh snapshots
+- `--daemon` to use the Gradle daemon
 
-This project uses [Gradle](https://gradle.org/) to manage dependencies.
-The Gradle wrapper was included, so you can run Gradle tasks using `gradlew.bat` or `./gradlew` commands.
-Useful Gradle tasks and flags:
+## Notes
+- Use the Gradle wrapper to ensure consistent Gradle versions.
+- Keep `local.properties` out of Git (SDK paths, keystore info).
+- Assets and platform-specific launchers are in their respective modules.
 
-- `--continue`: when using this flag, errors will not stop the tasks from running.
-- `--daemon`: thanks to this flag, Gradle daemon will be used to run chosen tasks.
-- `--offline`: when using this flag, cached dependency archives will be used.
-- `--refresh-dependencies`: this flag forces validation of all dependencies. Useful for snapshot versions.
-- `build`: builds sources and archives of every project.
-- `cleanEclipse`: removes Eclipse project data.
-- `cleanIdea`: removes IntelliJ project data.
-- `clean`: removes `build` folders, which store compiled classes and built archives.
-- `eclipse`: generates Eclipse project data.
-- `idea`: generates IntelliJ project data.
-- `lwjgl3:jar`: builds application's runnable jar, which can be found at `lwjgl3/build/libs`.
-- `lwjgl3:run`: starts the application.
-- `test`: runs unit tests (if any).
+## Contributing
+File issues or submit PRs. Keep changes scoped to the relevant module and update README or docs when behavior changes.
 
-Note that most tasks that are not specific to a single project can be run with `name:` prefix, where the `name` should be replaced with the ID of a specific project.
-For example, `core:clean` removes `build` folder only from the `core` project.
+## License
+Add a `LICENSE` file if you intend to open source the project.
+
+=== `/.gitignore` (root) ===
+# Gradle
+.gradle/
+build/
+**/build/
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Local config
+local.properties
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Android / builds
+*.apk
+*.aab
+output-metadata.json
+
+# Native build artifacts
+.externalNativeBuild/
+.cxx/
+
+# Keystores and secrets
+*.jks
+*.keystore
+google-services.json
+
+# Profiling
+*.hprof
+
+# Distribution outputs
+out/
+
+=== `kelime-oyunu/.gitignore` ===
+# Gradle
+.gradle/
+build/
+**/build/
+
+# IntelliJ / IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# LibGDX specific
+lwjgl3/build/
+core/build/
+
+# Native / packaging outputs
+*.apk
+*.aab
+output-metadata.json
+
+# Keystores
+*.jks
+*.keystore
+google-services.json
+
+# Distribution outputs
+out/
