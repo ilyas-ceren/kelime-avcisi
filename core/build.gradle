@@ -1,0 +1,16 @@
+[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
+eclipse.project.name = appName + '-core'
+
+dependencies {
+  api "com.badlogicgames.gdx:gdx:$gdxVersion"
+  api "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
+  api "org.apache.groovy:groovy-all:$groovyVersion"
+
+  // SLF4J and Logback for file logging
+  api "org.slf4j:slf4j-api:2.0.11"
+  api "ch.qos.logback:logback-classic:1.4.14"
+
+  if(enableGraalNative == 'true') {
+    implementation "io.github.berstanio:gdx-svmhelper-annotations:$graalHelperVersion"
+  }
+}
